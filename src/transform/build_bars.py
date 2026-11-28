@@ -1,16 +1,12 @@
 
 import json
 from pathlib import Path
-from zoneinfo import ZoneInfo
 
 import pandas as pd
 
 RAW_DAILY_DIR = Path("data/raw/fmp")
-RAW_INTRADAY_DIR = Path("data/raw/fmp_intraday")
 OUT_DIR = Path("data/processed/bars")
 
-MARKET_TZ = ZoneInfo("America/New_York")  # FMP intraday ใช้เวลาตลาดสหรัฐ
-INTRADAY = {"1H": ("1hour", pd.Timedelta(hours=1)), "4H": ("4hour", pd.Timedelta(hours=4))}
 RESAMPLED = ["W", "M", "3M", "6M", "12M"]
 COLS = ["open", "high", "low", "close", "volume"]
 AGG = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
@@ -68,14 +64,7 @@ def resample_daily(daily: pd.DataFrame, tf: str) -> pd.DataFrame:
     return g.drop(columns="pe")
 
 
-def intraday_bars(raw: pd.DataFrame, duration: pd.Timedelta) -> pd.DataFrame:
-    df = prepare(raw)
-    now = pd.Timestamp.now(tz=MARKET_TZ).tz_localize(None)
-    df["is_complete"] = (df["ts"] + duration) <= now
-    return df
-
-
-def build_symbol(symbol: str, daily_dir=RAW_DAILY_DIR, intraday_dir=RAW_INTRADAY_DIR) -> dict:
+def build_symbol(symbol: str, daily_dir=RAW_DAILY_DIR) -> dict:
     out = {}
 
     daily_raw = read_json_files(sorted(Path(daily_dir).glob(f"{symbol}_*.json")))
@@ -86,11 +75,6 @@ def build_symbol(symbol: str, daily_dir=RAW_DAILY_DIR, intraday_dir=RAW_INTRADAY
         out["D"] = d
         for tf in RESAMPLED:
             out[tf] = resample_daily(daily, tf)
-
-    for tf, (interval, dur) in INTRADAY.items():
-        files = sorted(Path(intraday_dir).glob(f"{symbol}_{interval}_*.json"))
-        if files:
-            out[tf] = intraday_bars(read_json_files(files), dur)
 
     for tf, df in out.items():
         df.insert(0, "timeframe", tf)
