@@ -61,7 +61,7 @@ export default function StockDashboard() {
     <header className="topbar">
       <a className="brand" href="#top" aria-label="StockZone หน้าหลัก"><span className="brand-mark">S</span><span>STOCK<span className="brand-accent">ZONE</span></span></a>
       <nav className="nav-links" aria-label="เมนูหลัก"><a className="active" href="#market">ตลาด</a><a href="#levels">แนวรับแนวต้าน</a><a href="#about">เกี่ยวกับข้อมูล</a></nav>
-      <span className="demo-label"><i/> PUBLIC DEMO</span>
+      <span className="demo-label"><i/> PERSONAL · LEARNING</span>
     </header>
 
     <section className="intro" id="top">
@@ -96,7 +96,7 @@ export default function StockDashboard() {
       </section>
     </>}
 
-    <footer className="footer" id="about"><span>ข้อมูลตัวอย่างจากฐานข้อมูล Stock-Data · ไม่ใช่คำแนะนำในการลงทุน</span><span>แหล่งข้อมูล: pipeline ประมวลผลราคาหุ้น</span></footer>
+    <footer className="footer" id="about"><span>ข้อมูลจากฐานข้อมูล Stock-Data เพื่อการศึกษา · ไม่ใช่คำแนะนำในการลงทุน</span><span>แหล่งข้อมูล: pipeline ประมวลผลราคาหุ้น</span></footer>
   </main>;
 }
 
