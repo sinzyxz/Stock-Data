@@ -25,6 +25,6 @@ npm run build
 npm start
 ```
 
-This is a server-rendered Next.js app because the API needs a private connection to PostgreSQL. For public hosting, configure a hosted PostgreSQL database reachable from the web server and add `DATABASE_URL` (or the individual `POSTGRES_*` settings) as server-side environment variables in the host. Use a least-privilege database account with SELECT access to `price_bars` and `sr_zones`; do not use a `NEXT_PUBLIC_` prefix. Set `DB_SSL=true` for hosted PostgreSQL when required by the provider.
+This is a server-rendered Next.js app because the API needs a private connection to PostgreSQL. Keep it bound to localhost for personal use. If you choose a private server later, restrict access and keep `DATABASE_URL` (or the individual `POSTGRES_*` settings) in server-side environment variables. Use a least-privilege database account with SELECT access to `price_bars` and `sr_zones`; do not use a `NEXT_PUBLIC_` prefix. Set `DB_SSL=true` when required by the database provider.
 
-Before publishing real rows publicly, confirm the data provider's terms permit displaying them in a public demo. The dashboard labels the values as sample data and not investment advice.
+The app displays actual database rows for personal learning; it does not redistribute or bundle FMP data. Do not make the site public unless your data-provider agreement explicitly permits public display.
