@@ -117,11 +117,11 @@ cp .env.example .env
 
 ```dotenv
 FMP_API_KEY=your_fmp_api_key
-POSTGRES_HOST=localhost
-POSTGRES_PORT=5433
-POSTGRES_DB=stock_analysis
-POSTGRES_USER=stock_user
-POSTGRES_PASSWORD=change_me_local_only
+POSTGRES_HOST=POSTGRES_HOST
+POSTGRES_PORT=POSTGRES_PORT
+POSTGRES_DB=POSTGRES_DB
+POSTGRES_USER=POSTGRES_USER
+POSTGRES_PASSWORD=POSTGRES_PASSWORD
 ```
 
 อย่า commit หรือ push ไฟล์ `.env` ขึ้น GitHub
