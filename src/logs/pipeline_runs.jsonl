@@ -32,3 +32,10 @@
 {"step": "quality_db", "status": "success", "started_at": "2026-11-29T15:26:15.126471+00:00", "finished_at": "2026-11-29T15:26:15.540153+00:00"}
 {"step": "zones", "status": "success", "started_at": "2026-11-29T15:26:15.540576+00:00", "finished_at": "2026-11-29T15:26:16.537296+00:00"}
 {"step": "daily", "status": "failed", "started_at": "2026-11-29T15:28:42.736002+00:00", "finished_at": "2026-11-29T15:28:51.410424+00:00", "error": "Ingestion incomplete for ['MU']; successful symbols are saved. Rerun to retry failed symbols. Manifest: data\\ingestion_runs\\20261129T152842736223Z.json"}
+{"step": "daily", "status": "failed", "started_at": "2026-11-29T15:45:54.942459+00:00", "finished_at": "2026-11-29T15:46:03.180259+00:00", "error": "Ingestion incomplete for ['MU']; successful symbols are saved. Rerun to retry failed symbols. Manifest: data\\ingestion_runs\\20261129T154554942676Z.json"}
+{"step": "daily", "status": "success", "started_at": "2026-11-29T15:46:12.956361+00:00", "finished_at": "2026-11-29T15:46:20.360560+00:00"}
+{"step": "build", "status": "success", "started_at": "2026-11-29T15:46:20.360866+00:00", "finished_at": "2026-11-29T15:46:21.029100+00:00"}
+{"step": "quality_files", "status": "success", "started_at": "2026-11-29T15:46:21.029437+00:00", "finished_at": "2026-11-29T15:46:21.192936+00:00"}
+{"step": "load", "status": "success", "started_at": "2026-11-29T15:46:21.193313+00:00", "finished_at": "2026-11-29T15:46:24.312903+00:00"}
+{"step": "quality_db", "status": "success", "started_at": "2026-11-29T15:46:24.313406+00:00", "finished_at": "2026-11-29T15:46:24.726696+00:00"}
+{"step": "zones", "status": "success", "started_at": "2026-11-29T15:46:24.727745+00:00", "finished_at": "2026-11-29T15:46:25.715318+00:00"}

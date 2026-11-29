@@ -4,7 +4,7 @@ from pathlib import Path
 
 from ingestion.fmp_client import fetch_daily_prices
 
-SYMBOLS = ["AAPL", "MSFT", "NVDA", "AMD","MU", "TSM", "GOOGL", "META"]
+SYMBOLS = ["AAPL", "MSFT", "NVDA", "AMD","TSM", "GOOGL", "META"]
 START_DATE = "1900-01-01"
 END_DATE = date.today().isoformat()
 MAX_RECORDS_PER_REQUEST = 5000
