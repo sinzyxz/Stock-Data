@@ -124,7 +124,6 @@ POSTGRES_USER=POSTGRES_USER
 POSTGRES_PASSWORD=POSTGRES_PASSWORD
 ```
 
-อย่า commit หรือ push ไฟล์ `.env` ขึ้น GitHub
 
 Docker Compose เปิด PostgreSQL ที่พอร์ต `5433` บนเครื่อง และส่งต่อไปยังพอร์ต `5432` ใน container โดยอ่าน user, password, database และ host port จาก `.env` ชุดเดียวกับแอป หากเปลี่ยนค่า ให้ใช้ค่าเดียวกันทั้งตอนรัน Compose และเชื่อมต่อจากแอป
 
