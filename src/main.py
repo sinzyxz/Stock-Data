@@ -1,10 +1,10 @@
-"""สั่งรัน pipeline ทั้งชุด
+"""สั่งรัน pipeline ราคาหุ้นรายวัน
 
-  python main.py                    # รันทุกขั้นตอน ยกเว้น 1H/4H
-  python main.py --with-intraday    # รวมการดึง 1H/4H
-  python main.py --steps build quality_files   # รันเฉพาะบางขั้นตอน
+  python main.py                              # รัน pipeline ทุกขั้นตอน
+  python main.py --steps daily                # ดึงข้อมูลรายวันเท่านั้น
+  python main.py --steps build quality_files  # สร้าง bars และตรวจไฟล์
 
-หุ้นและช่วงวันที่ตั้งค่าที่ ingestion/ingest_prices.py และ ingestion/ingest_intraday.py
+รายชื่อหุ้นและช่วงวันที่ตั้งค่าใน ingestion/ingest_prices.py
 """
 import argparse
 import json
@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from analysis import run_zones
-from ingestion import ingest_intraday, ingest_prices
+from ingestion import ingest_prices
 from load import load_bars
 from quality import data_quality
 from transform import build_bars
@@ -20,7 +20,6 @@ from transform import build_bars
 
 STEPS = [
     ("daily", "ดึง Daily จาก FMP", ingest_prices.main),
-    ("intraday", "ดึง 1H/4H จาก FMP", ingest_intraday.main),
     ("build", "สร้างแท่งเทียนทุก Timeframe", build_bars.main),
     ("quality_files", "ตรวจคุณภาพข้อมูล (ไฟล์ CSV)",
      lambda: data_quality.main("files")),
@@ -43,11 +42,6 @@ def main():
     names = [step[0] for step in STEPS]
     parser = argparse.ArgumentParser(description="Stock data pipeline")
     parser.add_argument(
-        "--with-intraday",
-        action="store_true",
-        help="รวมขั้นตอนดึง 1H/4H",
-    )
-    parser.add_argument(
         "--steps",
         nargs="+",
         choices=names,
@@ -56,10 +50,6 @@ def main():
     args = parser.parse_args()
 
     selected = [step for step in STEPS if not args.steps or step[0] in args.steps]
-
-    # ถ้าไม่ได้ระบุ --steps ให้ข้าม intraday เว้นแต่สั่ง --with-intraday
-    if not args.with_intraday and not args.steps:
-        selected = [step for step in selected if step[0] != "intraday"]
 
     for i, (name, desc, func) in enumerate(selected, 1):
         print(f"\n{'=' * 60}\n[{i}/{len(selected)}] {name}: {desc}\n{'=' * 60}")
