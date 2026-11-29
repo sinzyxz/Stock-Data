@@ -23,6 +23,8 @@ CREATE TABLE IF NOT EXISTS sr_zones (
 );
 ALTER TABLE sr_zones ADD COLUMN IF NOT EXISTS vol_density NUMERIC(10, 3);
 ALTER TABLE sr_zones ADD COLUMN IF NOT EXISTS high_volume BOOLEAN;
+ALTER TABLE sr_zones ADD COLUMN IF NOT EXISTS is_hidden BOOLEAN;
+ALTER TABLE sr_zones ADD COLUMN IF NOT EXISTS origin_side TEXT;
 """
 COLS = ["ts", "open", "high", "low", "close", "volume"]
 
@@ -60,23 +62,32 @@ def main():
                 for w in warns:
                     print("  [WARN]", w)
                 if zones.empty:
+                    cur.execute("DELETE FROM sr_zones WHERE symbol=%s", (symbol,))
                     print("  ไม่พบโซน")
                     continue
 
                 cur.execute("DELETE FROM sr_zones WHERE symbol=%s", (symbol,))
                 rows = [(symbol, z.type, z.lo, z.hi, z.center, z.score, z.n_tf,
                          z.timeframes, z.touches, z.distance_pct, z.ref_price,
-                         z.vol_density, bool(z.high_volume))
+                         z.vol_density, bool(z.high_volume), bool(z.hidden),
+                         z.origin_side)
                         for z in zones.itertuples()]
                 execute_values(cur, """
                     INSERT INTO sr_zones (symbol, zone_type, lo, hi, center, score, n_tf,
                                           timeframes, touches, distance_pct, ref_price,
-                                          vol_density, high_volume)
+                                          vol_density, high_volume, is_hidden, origin_side)
                     VALUES %s""", rows)
 
                 cols = ["type", "lo", "hi", "score", "vol_density", "high_volume",
-                        "timeframes", "distance_pct"]
-                print(zones.head(8)[cols].round(2).to_string(index=False))
+                        "hidden", "origin_side", "touches", "timeframes", "distance_pct"]
+                for zone_type, label in (("support", "แนวรับทั้งหมด"),
+                                         ("resistance", "แนวต้านทั้งหมด")):
+                    selected = zones[zones["type"] == zone_type]
+                    print(f"\n-- {label} ({len(selected)} โซน) --")
+                    if selected.empty:
+                        print("  ไม่มี")
+                    else:
+                        print(selected[cols].round(2).to_string(index=False))
 
                 # สแกนสัญญาณเข้าซื้อ (หลังแท่งปิด) ทุก TF ที่มีข้อมูล
                 found = False

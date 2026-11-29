@@ -19,3 +19,16 @@
 {"step": "load", "status": "success", "started_at": "2026-11-29T14:53:01.081383+00:00", "finished_at": "2026-11-29T14:53:02.646384+00:00"}
 {"step": "quality_db", "status": "success", "started_at": "2026-11-29T14:53:02.647026+00:00", "finished_at": "2026-11-29T14:53:02.941019+00:00"}
 {"step": "zones", "status": "success", "started_at": "2026-11-29T14:53:02.941462+00:00", "finished_at": "2026-11-29T14:53:03.334063+00:00"}
+{"step": "daily", "status": "success", "started_at": "2026-11-29T15:10:44.599022+00:00", "finished_at": "2026-11-29T15:10:59.022152+00:00"}
+{"step": "build", "status": "success", "started_at": "2026-11-29T15:10:59.022491+00:00", "finished_at": "2026-11-29T15:10:59.521721+00:00"}
+{"step": "quality_files", "status": "success", "started_at": "2026-11-29T15:10:59.522208+00:00", "finished_at": "2026-11-29T15:10:59.687850+00:00"}
+{"step": "load", "status": "success", "started_at": "2026-11-29T15:10:59.688220+00:00", "finished_at": "2026-11-29T15:11:01.780815+00:00"}
+{"step": "quality_db", "status": "success", "started_at": "2026-11-29T15:11:01.781371+00:00", "finished_at": "2026-11-29T15:11:02.062712+00:00"}
+{"step": "zones", "status": "success", "started_at": "2026-11-29T15:11:02.063157+00:00", "finished_at": "2026-11-29T15:11:02.960532+00:00"}
+{"step": "daily", "status": "success", "started_at": "2026-11-29T15:24:55.345076+00:00", "finished_at": "2026-11-29T15:26:11.276670+00:00"}
+{"step": "build", "status": "success", "started_at": "2026-11-29T15:26:11.276993+00:00", "finished_at": "2026-11-29T15:26:11.946355+00:00"}
+{"step": "quality_files", "status": "success", "started_at": "2026-11-29T15:26:11.946673+00:00", "finished_at": "2026-11-29T15:26:12.108148+00:00"}
+{"step": "load", "status": "success", "started_at": "2026-11-29T15:26:12.108473+00:00", "finished_at": "2026-11-29T15:26:15.125906+00:00"}
+{"step": "quality_db", "status": "success", "started_at": "2026-11-29T15:26:15.126471+00:00", "finished_at": "2026-11-29T15:26:15.540153+00:00"}
+{"step": "zones", "status": "success", "started_at": "2026-11-29T15:26:15.540576+00:00", "finished_at": "2026-11-29T15:26:16.537296+00:00"}
+{"step": "daily", "status": "failed", "started_at": "2026-11-29T15:28:42.736002+00:00", "finished_at": "2026-11-29T15:28:51.410424+00:00", "error": "Ingestion incomplete for ['MU']; successful symbols are saved. Rerun to retry failed symbols. Manifest: data\\ingestion_runs\\20261129T152842736223Z.json"}

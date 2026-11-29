@@ -22,10 +22,10 @@ STEPS = [
     ("daily", "ดึง Daily จาก FMP", ingest_prices.main),
     ("build", "สร้างแท่งเทียนทุก Timeframe", build_bars.main),
     ("quality_files", "ตรวจคุณภาพข้อมูล (ไฟล์ CSV)",
-     lambda: data_quality.main("files")),
+     lambda: data_quality.main("files", fail_on_error=True)),
     ("load", "โหลดเข้า Postgres", load_bars.main),
     ("quality_db", "ตรวจคุณภาพข้อมูล (Postgres)",
-     lambda: data_quality.main("postgres")),
+     lambda: data_quality.main("postgres", fail_on_error=True)),
     ("zones", "หาโซนแนวรับต้านและสัญญาณ", run_zones.main),
 ]
 

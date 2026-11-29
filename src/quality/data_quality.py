@@ -26,6 +26,10 @@ JUMP_PCT = 20.0     # ราคาปิดเปลี่ยนเกินก�
 CHECK_GAP_JUMP = {"1H", "4H", "D"}  # TF ใหญ่ ช่องว่าง/การเปลี่ยนแปลงสูงเป็นเรื่องปกติ
 
 
+class DataQualityError(RuntimeError):
+    """Raised when a configured pipeline quality gate finds hard errors."""
+
+
 def profile(df: pd.DataFrame, tf: str):
     """คืน (สรุปเป็น dict, รายละเอียดแถวที่มีปัญหา)"""
     df = df.sort_values("ts").reset_index(drop=True)
@@ -103,7 +107,7 @@ def load_postgres() -> pd.DataFrame:
     return df
 
 
-def main(source: str = "postgres"):
+def main(source: str = "postgres", fail_on_error: bool = False):
     df = load_files() if source == "files" else load_postgres()
     print(f"แหล่งข้อมูล: {source} | ทั้งหมด {len(df):,} แถว\n")
 
@@ -142,6 +146,18 @@ def main(source: str = "postgres"):
     if not weak.empty:
         print("TF ที่ข้อมูลยังไม่พอสำหรับหาแนวรับต้าน:",
               ", ".join(f"{r.symbol} {r.timeframe}({r.sr_ready}, {r.complete} แท่ง)" for r in weak.itertuples()))
+
+    errors = report[report.status == "ERROR"]
+    if fail_on_error and not errors.empty:
+        groups = ", ".join(
+            f"{row.symbol}/{row.timeframe}"
+            for row in errors[["symbol", "timeframe"]].itertuples(index=False)
+        )
+        raise DataQualityError(
+            f"Quality gate failed for {source}: {len(errors)} group(s) with ERROR: {groups}. "
+            f"See {REPORT_PATH}"
+        )
+    return report
 
 
 if __name__ == "__main__":
