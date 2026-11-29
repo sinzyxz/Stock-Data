@@ -4,7 +4,7 @@ from datetime import date
 from ingestion.fmp_client import fetch_daily_prices
 
 # รายชื่อหุ้นที่ต้องการดึง (เพิ่มได้ตามต้องการ)
-SYMBOLS = ["AAPL", "MSFT", "NVDA","AMD","TSM","GOOGL","META","MU"]
+SYMBOLS = ["AAPL", "MSFT", "NVDA","AMD","TSM","GOOGL","META"]
 START_DATE = "1900-01-01"  
 END_DATE = date.today().isoformat()
 

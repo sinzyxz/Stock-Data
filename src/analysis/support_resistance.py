@@ -15,8 +15,8 @@
 import numpy as np
 import pandas as pd
 
-TF_ORDER = ["1H", "4H", "D", "W", "M", "3M", "6M", "12M"]
-TF_WEIGHT = {"1H": 1, "4H": 2, "D": 3, "W": 4, "M": 5, "3M": 6, "6M": 7, "12M": 8}
+TF_ORDER = [ "D", "W", "M", "3M", "6M", "12M"]
+TF_WEIGHT = { "D": 3, "W": 4, "M": 5, "3M": 6, "6M": 7, "12M": 8}
 
 MIN_BARS = 8        # จำนวนแท่งขั้นต่ำต่อ TF
 WEAK_BARS = 30      # ต่ำกว่านี้ = สถิติอ่อน (เตือนผู้ใช้)
