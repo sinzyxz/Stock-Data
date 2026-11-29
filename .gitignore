@@ -8,3 +8,9 @@ data/state/
 data/ingestion_runs/
 src/data/
 .pytest_cache/
+.superpowers/
+web/node_modules/
+web/.next/
+web/out/
+web/.env.local
+web/.env.*.local

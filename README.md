@@ -36,6 +36,12 @@ flowchart LR
 - FMP API
 - pytest และ GitHub Actions
 
+## เว็บเดโม StockZone
+
+โฟลเดอร์ [`web/`](web/README.md) มีเว็บ Next.js สำหรับดูราคาปิดและแนวรับ–แนวต้านจากฐานข้อมูล PostgreSQL ของโปรเจกต์โดยตรง โดยอ่าน `price_bars` และ `sr_zones` ผ่าน API ฝั่งเซิร์ฟเวอร์ ข้อมูลเชื่อมต่อฐานข้อมูลจะไม่ถูกส่งไปยัง browser
+
+เว็บไม่ต้องใช้ FMP API key เพื่ออ่านข้อมูลที่อยู่ในฐานข้อมูลแล้ว; API key ใช้เฉพาะเมื่อ pipeline ต้องดึงราคาชุดใหม่จาก FMP การเปิดเว็บเป็นสาธารณะต้องตั้ง PostgreSQL ที่ hosting เข้าถึงได้และเก็บ credentials เป็น server-side environment variables ดูขั้นตอนที่ [`web/README.md`](web/README.md)
+
 ## โครงสร้างไฟล์
 
 ```text
