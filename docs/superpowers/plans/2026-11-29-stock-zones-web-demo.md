@@ -1,8 +1,8 @@
-# Stock Zones Public Demo Implementation Plan
+# StockZone Personal Learning Dashboard Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task.
 
-**Goal:** Build a public-ready read-only stock zones dashboard that displays real project database rows through server-side PostgreSQL queries.
+**Goal:** Build a local read-only stock zones dashboard for personal learning using real project database rows through server-side PostgreSQL queries.
 
 **Architecture:** Next.js Route Handlers read the existing PostgreSQL tables through server-side, read-only queries. The browser calls those handlers and never receives database credentials; the Python pipeline remains the source of prices and calculated zones.
 
@@ -15,8 +15,8 @@
 - Preserve the existing schema semantics and supported timeframes: `D`, `W`, `M`, `3M`, `6M`, `12M`.
 - The browser has no database credentials and no FMP access; PostgreSQL credentials stay server-side.
 - Display actual historical data from the project database; do not fabricate data.
-- Mark data as a sample and analysis as not investment advice.
-- No public deployment in this implementation phase.
+- Mark the data as personal learning material and the analysis as not investment advice.
+- Do not deploy or redistribute FMP-derived rows publicly without explicit permission in the applicable data agreement.
 
 ## Review Focus
 

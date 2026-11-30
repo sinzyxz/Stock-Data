@@ -2,7 +2,7 @@
 
 ## Intent
 
-Build a public, read-only web demo for exploring previous closing prices and support/resistance zones produced by the Stock-Data pipeline. It should be approachable as a portfolio project and allow visitors to explore sample stock data without an FMP key or account.
+Build a local, read-only learning dashboard for exploring closing prices and support/resistance zones produced by the Stock-Data pipeline. The app uses actual project database rows and is for personal learning; it is not a public data redistribution service.
 
 ## Goals
 
@@ -12,7 +12,7 @@ Build a public, read-only web demo for exploring previous closing prices and sup
 - Show the latest completed close, its date, the nearest support zone, and nearest resistance zone as numeric cards.
 - Draw closing prices as a line chart with support/resistance price bands. Do not draw OHLC/candlestick bars.
 - Show the available support and resistance levels with range, distance, touches, timeframes, and volume indicators.
-- Show that values are sample data and that analysis is not investment advice.
+- Show that the data is for personal learning and that analysis is not investment advice.
 - Read real data from the project PostgreSQL database through server-side Next.js route handlers; never expose database credentials to the browser.
 
 ## Non-goals
@@ -20,11 +20,11 @@ Build a public, read-only web demo for exploring previous closing prices and sup
 - No live FMP requests from the web app.
 - No login, trading, portfolio management, alerts, user data, intraday bars, or financial advice.
 - No changes to the Python ingestion/analysis pipeline as part of the web interface work.
-- No public deployment until the hosting target and sample-data publication choice are settled.
+- No public deployment or redistribution of FMP-derived rows.
 
 ## Data and architecture
 
-The Python project remains the source of calculated data. The Next.js server connects to the existing PostgreSQL `price_bars` and `sr_zones` tables using server-only environment variables and exposes read-only API routes for the dashboard. The browser never receives database credentials. Local development connects to the project's Docker PostgreSQL; a public deployment requires a reachable hosted PostgreSQL instance and server-side credentials. An FMP API key is only needed by the Python pipeline when fetching new provider data, not for the web app to read existing database rows.
+The Python project remains the source of calculated data. The Next.js server connects to the existing PostgreSQL `price_bars` and `sr_zones` tables using server-only environment variables and exposes read-only API routes for the dashboard. The browser never receives database credentials. Local development connects to the project's Docker PostgreSQL. An FMP API key is only needed by the Python pipeline when fetching new provider data, not for the web app to read existing database rows. Keep the app local for personal learning unless a separate data agreement expressly permits public display.
 
 The dashboard starts on AMD and includes a stock selector. The selected timeframe controls the closing-price series. The three summary cards show latest close/date, nearest support, and nearest resistance. The chart draws a close-price line with translucent horizontal zone bands. Below the chart, separate support and resistance lists show all available zones. The screen is responsive and supports loading, empty-database, and database-unavailable states.
 
@@ -41,9 +41,9 @@ The dashboard starts on AMD and includes a stock selector. The selected timefram
 - Public visitors use the prepared project database; they do not supply credentials or cause provider API calls.
 - Use the user's selected real historical data from the project database; do not fabricate the price series or derived zones.
 - Hosting provider is left to the builder for local development. Public deployment is a later action and is not included in this implementation phase.
-- The public demo must be explicitly marked as sample data; do not include `.env`, FMP keys, or developer database credentials.
-- Confirm the source-data terms permit the selected rows to be included in a public demo before external deployment.
+- Mark the interface for personal learning; do not include `.env`, FMP keys, or developer database credentials.
+- Do not deploy or redistribute FMP-derived rows publicly without explicit permission in the applicable data agreement.
 
 ## Remaining work
 
-- Scaffold the Next.js application, wire server-side PostgreSQL access, build the dashboard and responsive styling, and document local and hosted database configuration without publishing credentials.
+- Scaffold the local Next.js application, wire server-side PostgreSQL access, build the dashboard and responsive styling, and document local configuration without publishing credentials.
