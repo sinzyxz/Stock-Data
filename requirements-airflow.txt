@@ -1,0 +1,6 @@
+# Runtime dependencies used by the stock pipeline inside Airflow.
+numpy>=1.26,<3
+pandas>=2.1,<4
+psycopg2-binary>=2.9,<3
+python-dotenv>=1,<2
+requests>=2.31,<3

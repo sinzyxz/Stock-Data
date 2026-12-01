@@ -1,5 +1,34 @@
+x-airflow-common: &airflow-common
+  build: .
+  environment: &airflow-environment
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@airflow-db/airflow
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+
+    # สร้างบัญชีเข้า Airflow UI สำหรับเครื่อง local
+    _AIRFLOW_WWW_USER_CREATE: "true"
+    _AIRFLOW_WWW_USER_USERNAME: airflow
+    _AIRFLOW_WWW_USER_PASSWORD: airflow
+
+    # ค่าที่ pipeline ใช้เชื่อมต่อฐานข้อมูลหุ้นจากใน Docker
+    FMP_API_KEY: ${FMP_API_KEY:-}
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    POSTGRES_DB: ${POSTGRES_DB:-stock_analysis}
+    POSTGRES_USER: ${POSTGRES_USER:-stock_user}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_local_only}
+
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./src:/opt/stock-data/src
+  depends_on:
+    airflow-db:
+      condition: service_healthy
+    postgres:
+      condition: service_healthy
 
 services:
+  # ฐานข้อมูลหุ้นของโปรเจกต์
   postgres:
     image: postgres:17
     restart: unless-stopped
@@ -11,6 +40,54 @@ services:
       - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-stock_user} -d ${POSTGRES_DB:-stock_analysis}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ฐานข้อมูล metadata ของ Airflow แยกจากฐานข้อมูลหุ้น
+  airflow-db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    volumes:
+      - airflow_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow -d airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow-init:
+    <<: *airflow-common
+    environment:
+      <<: *airflow-environment
+      _AIRFLOW_DB_MIGRATE: "true"
+    command: version
+    restart: "no"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    restart: unless-stopped
+    depends_on:
+      airflow-init:
+        condition: service_completed_successfully
 
 volumes:
   postgres_data:
+  airflow_db_data:
